@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { HELPER_TOOLS, RAG_WEB_BROWSER, WEB_FETCH } from '../../src/const.js';
+import { HELPER_TOOLS, RAG_WEB_BROWSER, WEB_FETCH, WEB_SEARCH } from '../../src/const.js';
 import { parseInputParamsFromUrl } from '../../src/mcp/utils.js';
 import { actorNameToToolName } from '../../src/tools/actor_tool_naming.js';
 import { ALL_TOOLS_PRESENT, SERVER_MODE } from '../../src/types.js';
@@ -46,6 +46,20 @@ describe('getServerInstructions()', () => {
         );
         expect(instructions).not.toContain(RAG_WEB_BROWSER);
         expect(instructions).not.toContain(WEB_FETCH);
+    });
+
+    it('says what the web tools do when the session has both', () => {
+        const webFetchTool = actorNameToToolName(WEB_FETCH);
+        const webSearchTool = actorNameToToolName(WEB_SEARCH);
+        const instructions = getServerInstructions(SERVER_MODE.DEFAULT, only(webFetchTool, webSearchTool));
+        expect(instructions).toContain(`${webFetchTool} takes its URL and returns the page content`);
+        expect(instructions).toContain(`${webSearchTool} runs one web search`);
+    });
+
+    it('omits the web tools line when the session lacks one of them', () => {
+        const webFetchTool = actorNameToToolName(WEB_FETCH);
+        const instructions = getServerInstructions(SERVER_MODE.DEFAULT, only(webFetchTool, HELPER_TOOLS.ACTOR_CALL));
+        expect(instructions).not.toContain(webFetchTool);
     });
 
     it('omits every call-actor mention when call-actor is absent from the session', () => {

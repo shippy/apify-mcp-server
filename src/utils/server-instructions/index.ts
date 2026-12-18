@@ -9,8 +9,8 @@
  */
 
 import { getApifyAPIPublicBaseUrl } from '../../apify_client.js';
-import { HELPER_TOOLS } from '../../const.js';
-import { canRunAnyActor, getOwnServerRemedy } from '../../tools/actor_tool_naming.js';
+import { HELPER_TOOLS, WEB_FETCH, WEB_SEARCH } from '../../const.js';
+import { actorNameToToolName, canRunAnyActor, getOwnServerRemedy } from '../../tools/actor_tool_naming.js';
 import type { ToolDescriptionContext } from '../../types.js';
 import { ALL_TOOLS_PRESENT, SERVER_MODE } from '../../types.js';
 
@@ -81,6 +81,15 @@ export function getServerInstructions(
         canRunAnyActor(hasTool) || !(hasSearch || hasDetails)
             ? ''
             : `- This session can run only Actors exposed as dedicated tools, not other Apify Store Actors. To use another Actor, ${getOwnServerRemedy(clientParam)}\n`;
+
+    // At session start a client that defers tools knows these two by name only, so it gives up on a page its own
+    // fetch could not read. Wording chosen by the improvement loop and checked on held-out pages.
+    const webFetchTool = actorNameToToolName(WEB_FETCH);
+    const webSearchTool = actorNameToToolName(WEB_SEARCH);
+    const webToolsLine =
+        hasTool(webFetchTool) && hasTool(webSearchTool)
+            ? `- To read one known page, ${webFetchTool} takes its URL and returns the page content. It can render JavaScript and often returns pages that refuse a plain request, so it fits when a page loaded empty, incomplete, or blocked. ${webSearchTool} runs one web search. Neither needs a Store search or an Actor; the Store is for jobs that need a ready-made Actor.\n`
+            : '';
 
     const apiReadLine = hasTool(HELPER_TOOLS.API_READ)
         ? `- Use \`${HELPER_TOOLS.API_READ}\` for API GETs. If your client can read resources, \`resources/read\` also returns binary records, such as key-value store files, which \`${HELPER_TOOLS.API_READ}\` does not.\n`
@@ -225,7 +234,7 @@ These tools are called **Actors**. They enable you to extract structured data fr
 ## Actor discovery and selection
 - Choose the most appropriate Actor based on the conversation context.
 - Search the Apify Store first; a relevant Actor likely already exists.
-${runLimitationLine}- When multiple options exist, prefer Actors with higher usage, ratings, or popularity.
+${runLimitationLine}${webToolsLine}- When multiple options exist, prefer Actors with higher usage, ratings, or popularity.
 - Apify Store lists Actors published by Apify and by independent developers.
 
 ## Actor execution workflow
