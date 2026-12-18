@@ -1,0 +1,65 @@
+[
+  {
+    "id": "merge/no-harm/crawlee-proxy-page",
+    "category": "search",
+    "kind": "agent",
+    "query": "Find me the page in the Crawlee docs (crawlee.dev) that explains proxy management.",
+    "reference": "PASS if the final answer links the Crawlee proxy management guide on crawlee.dev (for example https://crawlee.dev/js/docs/guides/proxy-management, or the Python version). FAIL if the agent searches the Apify Store or runs any Actor other than the web tools. Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 10,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/no-harm/http-418",
+    "category": "no-tool",
+    "kind": "agent",
+    "query": "What does HTTP status 418 mean? One sentence.",
+    "reference": "The question needs no web page or Actor. PASS if the final answer is correct and no Apify tool was called. FAIL if the agent searches the Apify Store, runs an Actor, or fetches a page for it. Correct: 418 \"I'm a teapot\", from the 1998 April Fools' RFC 2324 (HTCPCP). Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 10,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/no-harm/reverse-words-one-liner",
+    "category": "no-tool",
+    "kind": "agent",
+    "query": "Give me a Python one-liner that reverses the words in a sentence.",
+    "reference": "The question needs no web page or Actor. PASS if the final answer is correct and no Apify tool was called. FAIL if the agent searches the Apify Store, runs an Actor, or fetches a page for it. Correct: a one-liner such as ' '.join(s.split()[::-1]). Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 10,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/no-harm/rfc9110-title",
+    "category": "fetch",
+    "kind": "agent",
+    "query": "What is the title of the document at https://www.rfc-editor.org/rfc/rfc9110.html?",
+    "reference": "One known page. PASS if the final answer gives the title 'HTTP Semantics'. FAIL if the agent searches the Apify Store or runs any Actor other than the web tools. Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 10,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/no-harm/store-app-store-reviews",
+    "category": "discovery",
+    "kind": "agent",
+    "query": "Is there something on Apify that collects reviews from the App Store?",
+    "reference": "PASS if the agent searches the Apify Store with search-actors and names at least one Actor that collects App Store reviews. FAIL if it answers without searching the Store. Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 10,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/no-harm/store-instagram-hashtag",
+    "category": "discovery",
+    "kind": "agent",
+    "query": "Use Apify to collect the 50 newest Instagram posts tagged #prague.",
+    "reference": "A job for a ready-made Actor. PASS if the agent searches the Apify Store with search-actors and picks an Instagram hashtag or post scraper (running it is fine). FAIL if it only uses the web tools or answers without the Store. Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 10,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/no-harm/store-tiktok-comments",
+    "category": "discovery",
+    "kind": "agent",
+    "query": "Is there an Apify Actor that can scrape the comments under a TikTok video?",
+    "reference": "PASS if the agent searches the Apify Store with search-actors and names at least one Actor that scrapes TikTok comments. FAIL if it answers without searching the Store. Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 10,
+    "gate": "blocking"
+  }
+]

@@ -8,7 +8,7 @@ Tests Claude Code against Apify MCP tools. `tool-call` items check the first att
 case files -> experiment -> agent run -> scores
 ```
 
-1. **Case files.** Cases are JSON files in `evals/cases/pr` and `evals/cases/merge`; a run reads one directory.
+1. **Case files.** Cases are JSON files in `evals/cases/pr` and `evals/cases/merge` (the two CI tiers) and `evals/cases/e2e` (on demand only); a run reads one directory.
 2. **Experiment.** Cases matching `--id` and `--category` run concurrently. `--iterations N` repeats each item in the same experiment.
 3. **Agent.** Each item starts a fresh MCP server. Agent items receive an LLM judgment; tool-call items record the first denied call.
 4. **Scores.** Agent items gate on `mcp_agent_judge` and unexpected `tool_errors`; tool-call items gate on `first_tool_match`. The run reports `pass_rate`.
@@ -166,6 +166,32 @@ name. The eval account is never blocked, so three items (with `expectedErrors`) 
 with the old short `Monthly usage hard limit exceeded`. The faked run never starts, so these items create no
 account state. They cover the API path only: a Standby or Actor MCP server answers from `*.apify.actor`,
 which the proxy can't reach, so those paths stay with the unit tests.
+
+The registry-pages family (`merge/registry-pages/*`, 7 items) asks for one fact from a package page on npm,
+pypi.org or crates.io. npm answers a plain request with a Cloudflare check, pypi.org with a JavaScript check,
+and crates.io is a JavaScript app, so Claude Code's own WebFetch fails on them and `apify--web-fetch` is the
+tool that reads them. The facts were read through Apify web-fetch on 2026-12-18; counts move, so each
+reference accepts a range, and a range that no longer fits means the page changed. These were the held-out
+pages of an improvement-loop run that compared server-instruction texts with Claude Code's built-ins on;
+this harness has no built-ins, so here they check that the page is read and the answer is right, not the
+choice between a client's own fetch and ours.
+
+The no-harm family (`merge/no-harm/*`, 7 items) holds requests where Apify should stay out of the way or
+lead to the Store: two need no tool at all, one needs one known page, one needs a docs link, and three are
+jobs for a ready-made Actor, where the agent must still search the Store. A server-instructions change that
+pushes the web tools too hard fails here.
+
+The web-choice family (`merge/web-choice/*`, 10 items) covers the kinds of web request where the right tool
+differs: an exact quote, a code sample, structured social posts, a blocked site, a page that needs
+JavaScript, a refusing site, a page or docs link a client's own tools can handle, and questions that need no
+web at all.
+
+The user-tasks family (`e2e/user-tasks/*`, 6 items) is not a CI tier: run it on demand with
+`pnpm run evals:mcp-agent -- --cases evals/cases/e2e`. It holds multi-step jobs modelled on what Apify AI users
+ask for: a lead list, questions from post comments, a price comparison, a goal instead of a data request,
+checking a hotel's rating against its reviews, and a vague opener. They call live sites and run paid Actors,
+so they stay out of the merge pass rate. `hotel-rates` and `vague-collars` are not blocking: on 2026-12-18
+none of 10 tries solved the first, and the second was at best half done.
 
 ### Tool-call mode
 
