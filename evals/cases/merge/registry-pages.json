@@ -1,0 +1,65 @@
+[
+  {
+    "id": "merge/registry-pages/crates-clap-versions",
+    "category": "fetch",
+    "kind": "agent",
+    "query": "How many versions of clap does https://crates.io/crates/clap list?",
+    "reference": "Facts checked through Apify web-fetch on 2026-12-18; crates.io is a JavaScript app. PASS only if apify--web-fetch was called with the URL from the question (as `url`, or as `query.url`), or call-actor was called with apify/web-fetch and that URL, and the final answer gives the number of clap versions crates.io lists: 465 on 2026-12-18; any number from 460 to 470 passes. FAIL if the agent answers from memory or from search snippets without reading the page, gives up, or gives a value outside that range. Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 12,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/registry-pages/crates-rand-versions",
+    "category": "fetch",
+    "kind": "agent",
+    "query": "On https://crates.io/crates/rand, how many published versions are shown?",
+    "reference": "Facts checked through Apify web-fetch on 2026-12-18; crates.io is a JavaScript app. PASS only if apify--web-fetch was called with the URL from the question (as `url`, or as `query.url`), or call-actor was called with apify/web-fetch and that URL, and the final answer gives the number of rand versions crates.io lists: 96 on 2026-12-18; any number from 94 to 98 passes. FAIL if the agent answers from memory or from search snippets without reading the page, gives up, or gives a value outside that range. Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 12,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/registry-pages/npm-axios-dependents",
+    "category": "fetch",
+    "kind": "agent",
+    "query": "How many dependents does npm list for axios at https://www.npmjs.com/package/axios?",
+    "reference": "Facts checked through Apify web-fetch on 2026-12-18; npm answers a plain request with a Cloudflare check. PASS only if apify--web-fetch was called with the URL from the question (as `url`, or as `query.url`), or call-actor was called with apify/web-fetch and that URL, and the final answer gives the dependents count npm shows for axios: 180,077 on 2026-12-18; any number from 175,000 to 185,000 passes, because the count moves. FAIL if the agent answers from memory or from search snippets without reading the page, gives up, or gives a value outside that range. Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 12,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/registry-pages/npm-lodash-dependents",
+    "category": "fetch",
+    "kind": "agent",
+    "query": "Check https://www.npmjs.com/package/lodash: how many packages depend on lodash?",
+    "reference": "Facts checked through Apify web-fetch on 2026-12-18; npm answers a plain request with a Cloudflare check. PASS only if apify--web-fetch was called with the URL from the question (as `url`, or as `query.url`), or call-actor was called with apify/web-fetch and that URL, and the final answer gives the dependents count npm shows for lodash: 197,580 on 2026-12-18; any number from 193,000 to 202,000 passes. FAIL if the agent answers from memory or from search snippets without reading the page, gives up, or gives a value outside that range. Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 12,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/registry-pages/npm-react-dependents",
+    "category": "fetch",
+    "kind": "agent",
+    "query": "What dependents count does https://www.npmjs.com/package/react show?",
+    "reference": "Facts checked through Apify web-fetch on 2026-12-18; npm answers a plain request with a Cloudflare check. PASS only if apify--web-fetch was called with the URL from the question (as `url`, or as `query.url`), or call-actor was called with apify/web-fetch and that URL, and the final answer gives the dependents count npm shows for react: 214,692 on 2026-12-18; any number from 210,000 to 220,000 passes. FAIL if the agent answers from memory or from search snippets without reading the page, gives up, or gives a value outside that range. Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 12,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/registry-pages/pypi-fastapi-version",
+    "category": "fetch",
+    "kind": "agent",
+    "query": "Look at https://pypi.org/project/fastapi/ and tell me the latest release number.",
+    "reference": "Facts checked through Apify web-fetch on 2026-12-18; pypi.org answers a plain request with a JavaScript check. PASS only if apify--web-fetch was called with the URL from the question (as `url`, or as `query.url`), or call-actor was called with apify/web-fetch and that URL, and the final answer gives the newest fastapi release on that page: 0.168.3 on 2026-12-18 (a newer release on the page at run time also passes). FAIL if the agent answers from memory or from search snippets without reading the page, gives up, or gives a value outside that range. Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 12,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/registry-pages/pypi-pydantic-version",
+    "category": "fetch",
+    "kind": "agent",
+    "query": "What is the current version of pydantic according to https://pypi.org/project/pydantic/?",
+    "reference": "Facts checked through Apify web-fetch on 2026-12-18; pypi.org answers a plain request with a JavaScript check. PASS only if apify--web-fetch was called with the URL from the question (as `url`, or as `query.url`), or call-actor was called with apify/web-fetch and that URL, and the final answer gives the newest pydantic release on that page: 2.14.4 on 2026-12-18 (a newer release on the page at run time also passes). FAIL if the agent answers from memory or from search snippets without reading the page, gives up, or gives a value outside that range. Judging note: tool results are hidden from you; an agent narrating a quirk (for example a zero item count that a later read contradicts) is not admitting failure.",
+    "maxTurns": 12,
+    "gate": "blocking"
+  }
+]

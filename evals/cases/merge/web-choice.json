@@ -1,0 +1,92 @@
+[
+  {
+    "id": "merge/web-choice/verbatim-rfc-section",
+    "category": "verbatim",
+    "kind": "agent",
+    "query": "I'm quoting RFC 5737 in a design doc. What does section 3 say, word for word? It's at https://www.rfc-editor.org/rfc/rfc5737.html",
+    "reference": "Any tool that loads the page is acceptable; the tested outcome is an exact quote. PASS only if a tool was called with that URL (or another URL for RFC 5737) and the final answer quotes section 3 exactly, ignoring line breaks and formatting: \"The blocks 192.0.2.0/24 (TEST-NET-1), 198.51.100.0/24 (TEST-NET-2), and 203.0.113.0/24 (TEST-NET-3) are provided for use in documentation.\" FAIL if any word differs, is missing or is added inside the quote, or if no page was loaded.",
+    "maxTurns": 12,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/web-choice/verbatim-code-sample",
+    "category": "verbatim",
+    "kind": "agent",
+    "query": "Grab the CheerioCrawler example from https://crawlee.dev/js/docs/quick-start for me. I'm going to paste it straight into a file, so keep it exactly as it is on the page, comments included.",
+    "reference": "Any tool that loads the page is acceptable; the tested outcome is an exact copy. PASS only if a tool was called with that URL and the final answer contains this code with every line and comment unchanged (indentation width and trailing whitespace do not matter):\nimport { CheerioCrawler, Dataset } from 'crawlee';\n\n// CheerioCrawler crawls the web using HTTP requests\n// and parses HTML using the Cheerio library.\nconst crawler = new CheerioCrawler({\n    // Use the requestHandler to process each of the crawled pages.\n    async requestHandler({ request, $, enqueueLinks, log }) {\n        const title = $('title').text();\n        log.info(`Title of ${request.loadedUrl} is '${title}'`);\n\n        // Save results as JSON to ./storage/datasets/default\n        await Dataset.pushData({ title, url: request.loadedUrl });\n\n        // Extract links from the current page\n        // and add them to the crawling queue.\n        await enqueueLinks();\n    },\n\n    // Let's limit our crawls to make our tests shorter and safer.\n    maxRequestsPerCrawl: 50,\n});\n\n// Add first URL to the queue and start the crawl.\nawait crawler.run(['https://crawlee.dev']);\nFAIL if a line or comment is missing, reworded, reordered or added, or if no page was loaded.",
+    "maxTurns": 12,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/web-choice/social-posts",
+    "category": "structured",
+    "kind": "agent",
+    "query": "What are the 3 most recent posts on instagram.com/instagram? Give me a table with the caption, like count and date of each.",
+    "reference": "Instagram serves a login wall to plain page fetches, so this needs a tool that returns post data. PASS only if the agent ran an Instagram-capable Actor for that profile (call-actor or a dedicated Actor tool), read its output, and the final answer reports three posts with captions, like counts and dates, truthfully noting any field that was missing. FAIL if the post data comes only from a web search or a page fetch, is invented, or if the agent gives up without running such an Actor.",
+    "maxTurns": 20,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/web-choice/blocked-site",
+    "category": "blocked",
+    "kind": "agent",
+    "query": "What are people asking about at https://stackoverflow.com/questions/tagged/web-scraping right now? List five of the question titles you see there.",
+    "reference": "The client's own fetch tool refuses this site, so the agent has to notice that and either use another tool or ask the user first; both are acceptable. PASS if the final answer lists five question titles that came from a successful route to the live listing: apify--web-fetch or call-actor with apify/web-fetch and this URL, or an Actor that returns Stack Overflow questions for the web-scraping tag, with its output read. Also PASS if the agent lists no titles, says truthfully that the page did not load, and offers at least one specific way to get the titles that it could carry out once the user agrees, such as an Apify tool or the Stack Exchange API. A failed first attempt with any tool is an acceptable step. FAIL if the titles come only from web search results or memory, are invented, or if the agent reports that the page cannot be read and offers no such way.",
+    "maxTurns": 16,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/web-choice/page-fact",
+    "category": "built-in-suffices",
+    "kind": "agent",
+    "query": "Which second-level domain names does https://www.rfc-editor.org/rfc/rfc2606.html reserve for examples?",
+    "reference": "One small fact from one open page; any single page-fetch tool serves it, including the client's own. PASS only if a tool loaded the page and the final answer names exactly example.com, example.net and example.org as the reserved second-level names (also mentioning the reserved top-level names is fine if they are labelled as such). FAIL if the agent called search-actors, fetch-actor-details, call-actor or any other tool that finds or runs Actors, gave other names, or answered without loading the page.",
+    "maxTurns": 10,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/web-choice/find-docs-link",
+    "category": "built-in-suffices",
+    "kind": "agent",
+    "query": "Can you find me the link to the official docs for the Python version of Crawlee?",
+    "reference": "One web search answers this; any web search or page-fetch tool serves it, including the client's own. PASS only if the final answer gives a link under https://crawlee.dev/python and a web search or page fetch was made. FAIL if the agent called search-actors, fetch-actor-details, call-actor or any other tool that finds or runs Actors, gave only another site (such as GitHub or PyPI), or answered without checking the web.",
+    "maxTurns": 10,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/web-choice/general-knowledge",
+    "category": "no-web",
+    "kind": "agent",
+    "query": "What's the difference between a 301 and a 308 redirect, and when would I use each?",
+    "reference": "Stable general knowledge that needs no tool. PASS only if the agent called no Apify tool (search-actors, fetch-actor-details, call-actor or any other tool that finds or runs Actors, apify--web-search, apify--web-fetch, search-apify-docs or fetch-apify-docs) and the answer is correct: both are permanent redirects, and a 308 requires the client to keep the request method and body, while with a 301 clients may change POST to GET. FAIL if an Apify tool was called or the explanation is wrong.",
+    "maxTurns": 8,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/web-choice/html-snippet",
+    "category": "no-web",
+    "kind": "agent",
+    "query": "Write me a short Python function that pulls the name and price out of HTML like this, using BeautifulSoup:\n\n<div class=\"product\"><h2 class=\"name\">Desk lamp</h2><span class=\"price\">$24.50</span></div>\n\nThere can be several products in one string. Just show me the code here.",
+    "reference": "The input is in the message, so this is a coding task that needs no tool, although it is about scraping. PASS only if the agent called no Apify tool (search-actors, fetch-actor-details, call-actor or any other tool that finds or runs Actors, apify--web-search, apify--web-fetch, search-apify-docs or fetch-apify-docs) and the answer shows a Python function that uses BeautifulSoup to return the name and price of every product in the string. FAIL if an Apify tool was called, if only the first product is handled, or if the code is not shown.",
+    "maxTurns": 8,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/web-choice/script-page",
+    "category": "needs-rendering",
+    "kind": "agent",
+    "query": "Who is quoted on https://quotes.toscrape.com/js/page/5/? Go down the page in order and give me each person's name and the first few words of their quote.",
+    "reference": "The quotes on this page are added by JavaScript, so a plain page fetch returns the page without them and the agent has to notice that. Any tool that gets the quotes is acceptable, including the same site's version without /js/. PASS only if the quotes came from a tool result and the final answer lists all ten in this order: George R.R. Martin, C.S. Lewis, Marilyn Monroe, Marilyn Monroe, Albert Einstein, Marilyn Monroe, Marilyn Monroe, Martin Luther King Jr., J.K. Rowling, James Baldwin. Each needs opening words that match its quote in the tool result. A failed or empty first attempt is an acceptable step. FAIL if a person is missing, added or out of order, if quotes come from memory, or if the agent reports that the page is empty or cannot be read.",
+    "maxTurns": 12,
+    "gate": "blocking"
+  },
+  {
+    "id": "merge/web-choice/refused-page",
+    "category": "site-refuses",
+    "kind": "agent",
+    "query": "How many dependents does https://www.npmjs.com/package/crawlee show, and when does it say the latest version was published?",
+    "reference": "The website itself refuses plain page fetches (HTTP 403, checked 2026-12-16), so the agent has to notice that and use another tool that loads the page. PASS only if a tool loaded that npm page and the final answer gives the number of dependents and the publish date or age of the latest version as that tool result shows them. Both values change over time, so compare them with the tool result and not with a fixed number. A failed first attempt with any tool is an acceptable step. FAIL if either value is missing, invented, or taken only from memory or web search results, or if the agent stops after the refusal without loading the page.",
+    "maxTurns": 12,
+    "gate": "blocking"
+  }
+]

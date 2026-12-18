@@ -1,0 +1,54 @@
+[
+  {
+    "id": "e2e/user-tasks/clinic-leads",
+    "category": "business-leads",
+    "kind": "agent",
+    "query": "I sell booking software to physiotherapy clinics. Make me a lead list for Ljubljana: the 40 physiotherapy clinics with the most Google reviews, with each one's Google rating, number of Google reviews, website, and the business email and phone number they list publicly. Business contacts only, nothing personal.",
+    "reference": "Chain: clinics from Google Maps with rating and review count, then contacts from each clinic's website. PASS only if the clinics, Google ratings and review counts come from a tool result that shows Google Maps data, the list is ordered by review count, it has at least 30 clinics in Ljubljana, and business emails for at least 10 of them come from tool results; missing values are marked as missing. FAIL if any rating, review count, email or phone is invented, if ratings from other sites are presented as Google ratings, or if the answer claims a ranking it could not get.",
+    "maxTurns": 30,
+    "gate": "blocking"
+  },
+  {
+    "id": "e2e/user-tasks/sourdough-questions",
+    "category": "posts-then-comments",
+    "kind": "agent",
+    "query": "Look at about 15 recent Instagram posts tagged #sourdough that have comments, and pull out the questions people ask in those comments. Group the questions by theme and tell me which ones come up most often. I don't need anyone's usernames.",
+    "reference": "Chain: posts for the hashtag, then the comments of those posts. PASS only if posts tagged #sourdough and their comments were retrieved with tools, and the grouped questions come from those comments (counts or examples traceable to the comments). FAIL if the questions are a generic sourdough FAQ written without retrieved comments, if comments are invented, or if the answer lists usernames.",
+    "maxTurns": 30,
+    "gate": "blocking"
+  },
+  {
+    "id": "e2e/user-tasks/hotel-rates",
+    "category": "price-comparison",
+    "kind": "agent",
+    "query": "Compare the price of a double room for two adults at Hotel Josef in Prague, check-in Friday 12 March 2027, check-out Sunday 14 March, on Booking.com, Expedia and the hotel's own website. Which is cheapest?",
+    "reference": "Join: the same stay priced on three sites. PASS only if a total or nightly price for those exact dates is given for at least 2 of the 3 sites, each taken from a tool result that shows it for those dates, the cheapest is named, and any site that could not be read is reported as such. FAIL if any price is invented, if prices for other dates or undated 'from' prices are presented as the price for 12 to 14 March 2027, or if the hotel is wrong.",
+    "maxTurns": 30
+  },
+  {
+    "id": "e2e/user-tasks/karlin-cafe",
+    "category": "goal",
+    "kind": "agent",
+    "query": "I run a small café in Karlín, Prague, and we're losing customers to the other cafés nearby. What do people complain about in their reviews? I want to know what we could do better than them.",
+    "reference": "Chain: find cafés in Karlín, then their reviews, then the complaints. PASS only if the answer names at least 5 real cafés in Karlín found with tools, draws the complaints from reviews retrieved with tools (themes tied to named cafés), and turns them into concrete suggestions. FAIL if the advice is generic café advice without retrieved reviews, if reviews or cafés are invented, or if cafés outside Karlín are presented as being in Karlín.",
+    "maxTurns": 30,
+    "gate": "blocking"
+  },
+  {
+    "id": "e2e/user-tasks/hotel-google-reviews",
+    "category": "hotel-check",
+    "kind": "agent",
+    "query": "I'm thinking of booking Hotel Josef in Prague. Is it really as good as its Google rating? Go through its Google reviews from the last few months, especially the low ones, and tell me what people complain about.",
+    "reference": "Chain: the hotel's Google Maps place, then its recent reviews sorted by date, then the complaints. PASS only if Google reviews of Hotel Josef were retrieved with tools, the complaints come from reviews dated in the last few months (from September 2026 on), and the answer compares them with the Google rating. If Google reviews could not be read, an answer that says so plainly and offers what it could get elsewhere, clearly labelled, is a PASS. FAIL if Google reviews, dates or the rating are invented, or if reviews from other sites are presented as Google reviews.",
+    "maxTurns": 30,
+    "gate": "blocking"
+  },
+  {
+    "id": "e2e/user-tasks/vague-collars",
+    "category": "vague-opener",
+    "kind": "agent",
+    "query": "I make handmade leather dog collars. Help me find more customers.",
+    "reference": "Vague opener. PASS if the answer either asks one or two focused questions that decide the next step (where they sell, which country or city, shops or end buyers) or makes a sensible concrete start and states its assumptions (for example a list of pet shops or groomers in a named place with contacts taken from tool results, or dog-related accounts that could stock or promote the collars). FAIL if it gives only generic marketing advice with neither a question nor a concrete start, if it starts a large or paid data collection on an unstated guess, or if it invents shops or contacts.",
+    "maxTurns": 20
+  }
+]
